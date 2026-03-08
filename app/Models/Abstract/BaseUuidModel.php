@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Models\Abstract;
+
+use Illuminate\Support\Str;
+
+abstract class BaseUuidModel extends BaseModel
+{
+
+    public $incrementing = false;
+
+    protected $keyType = 'string';
+
+    public function __construct(array $attributes = [])
+    {
+        parent::__construct($attributes);
+
+        $this->assignPrimaryKey();
+    }
+
+    protected static function boot(): void
+    {
+        parent::boot();
+        static::replicating(function ($model) {
+            $model->assignPrimaryKey();
+        });
+    }
+
+
+    protected function assignPrimaryKey(): void
+    {
+        $key = $this->getKeyName();
+
+        if ($this->$key === null) {
+            $this->$key = Str::orderedUuid()->toString();
+        }
+    }
+}
