@@ -20,8 +20,7 @@ class RouteServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Route::middleware('web')
-            ->group(base_path('routes/user_api.php'))
-            ->group(base_path('routes/employee_api.php'));
+        Route::prefix('api/user')->group(base_path('routes/user_api.php'));
+        Route::prefix('api/employeer')->group(base_path('routes/employee_api.php'));
     }
 }
