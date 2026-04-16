@@ -5,9 +5,19 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Knuckles\Scribe\Attributes\BodyParam;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
 
+#[Group('[User] User Auth')]
 class AuthController extends Controller
 {
+    #[Endpoint('Register')]
+    #[BodyParam('phone', 'string', '', true, example: '081234567890')]
+    #[BodyParam('password', 'string', '', true, example: '123456')]
+    #[BodyParam('password_confirmation', 'string', '', true, example: '123456')]
+    #[BodyParam('token', 'string', '', true)]
+    #[BodyParam('whatsapp_token', 'string', '', true)]
     public function register(Request $request): JsonResponse
     {
         $user = new User();
@@ -20,6 +30,9 @@ class AuthController extends Controller
         ]);
     }
 
+    #[Endpoint('Login')]
+    #[BodyParam('email', 'string', '', true, example: 'tes')]
+    #[BodyParam('password', 'string', '', true, example: '123456')]
     public function login(Request $request): JsonResponse
     {
         $user = User::query()->where('email', $request['email'])
