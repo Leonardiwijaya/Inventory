@@ -15,7 +15,6 @@ class User extends BaseUuidUser
 
     protected $fillable = [
         'name',
-        'role',
         'email',
     ];
 
