@@ -1,4 +1,4 @@
-name: '[User] User Auth'
+name: Auth
 description: ''
 endpoints:
   -
@@ -8,7 +8,7 @@ endpoints:
     uri: api/user/auth/login
     metadata:
       custom: []
-      groupName: '[User] User Auth'
+      groupName: Auth
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
@@ -63,7 +63,7 @@ endpoints:
     uri: api/user/auth/register
     metadata:
       custom: []
-      groupName: '[User] User Auth'
+      groupName: Auth
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
@@ -130,7 +130,7 @@ endpoints:
     uri: api/user/auth/refresh
     metadata:
       custom: []
-      groupName: '[User] User Auth'
+      groupName: Auth
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
@@ -173,7 +173,7 @@ endpoints:
     uri: api/user/auth/revoke
     metadata:
       custom: []
-      groupName: '[User] User Auth'
+      groupName: Auth
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
@@ -204,7 +204,7 @@ endpoints:
     uri: api/user/auth/change-password
     metadata:
       custom: []
-      groupName: '[User] User Auth'
+      groupName: Auth
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''

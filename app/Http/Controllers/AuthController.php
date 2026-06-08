@@ -16,7 +16,7 @@ use Knuckles\Scribe\Attributes\Group;
 use Laravel\Passport\Token;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
-#[Group('[User] User Auth')]
+#[Group('Auth')]
 class AuthController extends Controller
 {
     #[Endpoint('Login')]

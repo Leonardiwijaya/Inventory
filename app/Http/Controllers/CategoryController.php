@@ -9,13 +9,20 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Support\Facades\DB;
+use Knuckles\Scribe\Attributes\BodyParam;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\UrlParam;
 
+
+#[Group('Category')]
 class CategoryController extends Controller
 {
     public function __construct() {
 
     }
 
+    #[Endpoint('Index')]
     public function index(Request $request): ResourceCollection
     {
         $categories = Category::query();
@@ -23,11 +30,20 @@ class CategoryController extends Controller
         return CategoryResource::collection($categories->paginate(RequestHelper::limit($request)));
     }
 
+    #[Endpoint('Show')]
+    #[UrlParam('category', 'uuid', '', true)]
     public function show(Category $category)
     {
         return new CategoryResource($category);
     }
 
+    #[Endpoint('Store')]
+    #[UrlParam('category', 'uuid', '', true)]
+    #[BodyParam('name', 'string', '', true, example: 'Ban')]
+    #[BodyParam('image', 'string', '', false)]
+    #[BodyParam('details', 'object[]', '', true)]
+    #[BodyParam('details[].size', 'string', '', true)]
+    #[BodyParam('details[].model', 'string', '', true)]
     public function store(Request $request): CategoryResource
     {
         DB::beginTransaction();
@@ -48,6 +64,13 @@ class CategoryController extends Controller
         ]);
     }
 
+    #[Endpoint('Update')]
+    #[UrlParam('category', 'uuid', '', true)]
+    #[BodyParam('name', 'string', '', true, example: 'Ban')]
+    #[BodyParam('image', 'string', '', false)]
+    #[BodyParam('details', 'object[]', '', true)]
+    #[BodyParam('details[].size', 'string', '', true)]
+    #[BodyParam('details[].model', 'string', '', true)]
     public function update(Category $category, Request $request): CategoryResource
     {
         DB::beginTransaction();
@@ -68,6 +91,8 @@ class CategoryController extends Controller
         ]);
     }
 
+    #[Endpoint('Destroy')]
+    #[UrlParam('category', 'uuid', '', true)]
     public function destroy(Category $category): JsonResponse
     {
         DB::beginTransaction();
@@ -81,7 +106,7 @@ class CategoryController extends Controller
         }
 
         return response()->json([
-            'message' => __('success.delete_category_success'),
+            'message' => __('success.destroy_category_success'),
         ]);
     }
 }
