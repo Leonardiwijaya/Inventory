@@ -1,18 +1,18 @@
-name: '[User] User Auth'
+name: Global
 description: ''
 endpoints:
   -
     custom: []
     httpMethods:
-      - POST
-    uri: api/user/auth/register
+      - GET
+    uri: api/user/health
     metadata:
       custom: []
-      groupName: '[User] User Auth'
+      groupName: Global
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: Register
+      title: Health
       description: ''
       authenticated: false
       deprecated: false
@@ -23,123 +23,8 @@ endpoints:
     cleanUrlParameters: []
     queryParameters: []
     cleanQueryParameters: []
-    bodyParameters:
-      phone:
-        custom: []
-        name: phone
-        description: ''
-        required: true
-        example: '081234567890'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        deprecated: false
-      password:
-        custom: []
-        name: password
-        description: ''
-        required: true
-        example: '123456'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        deprecated: false
-      password_confirmation:
-        custom: []
-        name: password_confirmation
-        description: ''
-        required: true
-        example: '123456'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        deprecated: false
-      token:
-        custom: []
-        name: token
-        description: ''
-        required: true
-        example: architecto
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        deprecated: false
-      whatsapp_token:
-        custom: []
-        name: whatsapp_token
-        description: ''
-        required: true
-        example: architecto
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        deprecated: false
-    cleanBodyParameters:
-      phone: '081234567890'
-      password: '123456'
-      password_confirmation: '123456'
-      token: architecto
-      whatsapp_token: architecto
-    fileParameters: []
-    responses: []
-    responseFields: []
-    auth: []
-    controller: null
-    method: null
-    route: null
-  -
-    custom: []
-    httpMethods:
-      - POST
-    uri: api/user/auth/login
-    metadata:
-      custom: []
-      groupName: '[User] User Auth'
-      groupDescription: ''
-      subgroup: ''
-      subgroupDescription: ''
-      title: Login
-      description: ''
-      authenticated: false
-      deprecated: false
-    headers:
-      Content-Type: application/json
-      Accept: application/json
-    urlParameters: []
-    cleanUrlParameters: []
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters:
-      email:
-        custom: []
-        name: email
-        description: ''
-        required: true
-        example: tes
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        deprecated: false
-      password:
-        custom: []
-        name: password
-        description: ''
-        required: true
-        example: '123456'
-        type: string
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        deprecated: false
-    cleanBodyParameters:
-      email: tes
-      password: '123456'
+    bodyParameters: []
+    cleanBodyParameters: []
     fileParameters: []
     responses: []
     responseFields: []

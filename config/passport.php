@@ -45,4 +45,15 @@ return [
 
     'connection' => env('PASSPORT_CONNECTION'),
 
+    'clients' => [
+        'users' => [
+            'id' => env('PASSPORT_USER_CLIENT_ID'),
+            'secret' => env('PASSPORT_USER_CLIENT_SECRET'),
+        ],
+
+        'employees' => [
+            'id' => env('PASSPORT_EMPLOYEE_CLIENT_ID'),
+            'secret' => env('PASSPORT_EMPLOYEE_CLIENT_SECRET'),
+        ],
+    ]
 ];

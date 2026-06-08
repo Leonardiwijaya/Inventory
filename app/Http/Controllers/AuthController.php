@@ -8,54 +8,63 @@ use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Knuckles\Scribe\Attributes\BodyParam;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
+use Laravel\Passport\Token;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 #[Group('[User] User Auth')]
 class AuthController extends Controller
 {
     #[Endpoint('Login')]
-    #[BodyParam('email', 'string', '', true, example: 'tes')]
+    #[BodyParam('email', 'string', '', true, example: 'leon@gmail.com')]
     #[BodyParam('password', 'string', '', true, example: '123456')]
     public function login(Request $request): JsonResponse
     {
         try {
             $user = User::query()->where('email', $request['email'])
-                ->where('password', $request['password'])
                 ->first();
 
-            if (!$user) {
+            if (!Hash::check($request['password'], $user->password)) {
                 return response()->json([
-                    'message' => 'Invalid credentials',
+                    'message' => __('error.wrong_email_or_password'),
                 ], 401);
             }
 
-            $token = $user->createToken('token-name')->accessToken;
+            // $token = $user->createToken('token-name')->accessToken;
+
+            $response = Http::asForm()->post(config('app.url') . '/oauth/token', [
+                'grant_type' => 'password',
+                'client_id' => config('passport.clients.users.id'),
+                'client_secret' => config('passport.clients.users.secret'),
+                'username' => $request->email,
+                'password' => $request->password,
+                'scope' => '',
+            ]);
 
         } catch (Exception $exception) {
             throw $exception;
         }
 
         return response()->json([
-            'access_token' => $token,
+            'data' => $response->json(),
             'message' =>  __('success.login_success'),
         ]);
     }
 
     #[Endpoint('Register')]
-    #[BodyParam('phone', 'string', '', true, example: '081234567890')]
+    #[BodyParam('name', 'string', '', true, example: 'leon')]
+    #[BodyParam('email', 'string', '', true, example: 'leon@gmail.com')]
     #[BodyParam('password', 'string', '', true, example: '123456')]
-    #[BodyParam('password_confirmation', 'string', '', true, example: '123456')]
-    #[BodyParam('token', 'string', '', true)]
-    #[BodyParam('whatsapp_token', 'string', '', true)]
     public function register(Request $request): JsonResponse
     {
         try {
             $user = new User();
             $user->fill($request->all());
-            $user->password = $request['password'];
+            $user->password = Hash::make($request['password']);
             $user->save();
 
         } catch (Exception $exception) {
@@ -72,14 +81,20 @@ class AuthController extends Controller
     public function refresh(Request $request): JsonResponse
     {
         try {
-
+            $response = Http::asForm()->post(config('app.url') . '/oauth/token', [
+                'grant_type' => 'refresh_token',
+                'client_id' => config('passport.clients.users.id'),
+                'client_secret' => config('passport.clients.users.secret'),
+                'refresh_token' => $request->refresh_token,
+                'scope' => '',
+            ]);
 
         } catch (Exception $exception) {
             throw $exception;
         }
 
         return response()->json([
-            'message' => __('success.register_success'),
+            'data'  => $response->json()
         ]);
     }
 
@@ -90,11 +105,11 @@ class AuthController extends Controller
     {
         $user = auth()->user();
         try {
-            if ($user->password !== $request['old_password']) {
+            if (!Hash::check($request['old_password'], $user->password)) {
                 throw new BadRequestHttpException(__('error.change_password_failed'));
             }
 
-            $user->password = $request['new_password'];
+            $user->password = Hash::make($request['new_password']);
             $user->save();
         } catch (Exception $exception) {
             throw $exception;
@@ -109,7 +124,10 @@ class AuthController extends Controller
     public function revoke(): JsonResponse
     {
         try {
-
+            auth()->user()->tokens()->each(function (Token $token) {
+                $token->revoke();
+                $token->refreshToken?->revoke();
+            });
 
         } catch (Exception) {
             throw new BadRequestHttpException(__('error.logout_failed'));
