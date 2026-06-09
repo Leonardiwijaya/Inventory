@@ -3,11 +3,14 @@
 namespace App\Models;
 
 use App\Models\Abstract\BaseUuidModel;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Product extends BaseUuidModel
 {
+    use HasFactory;
+
     protected $fillable = [
       'name', 'category_id', 'image', 'code', 'details', 'stock', 'purchase_price', 'selling_price'
     ];
