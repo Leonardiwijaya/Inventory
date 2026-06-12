@@ -27,4 +27,8 @@ return [
     'store_transaction_success' => 'Berhasil menyimpan transaksi',
     'update_transaction_success' => 'Berhasil memperbarui transaksi',
     'destroy_transaction_success' => 'Berhasil menghapus transaksi',
+
+    'store_stock_movement_success' => 'Berhasil menyimpan perpindahan stok',
+    'update_stock_movement_success' => 'Berhasil memperbarui perpindahan stok',
+    'destroy_stock_movement_success' => 'Berhasil menghapus perpindahan stok',
 ];
