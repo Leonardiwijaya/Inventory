@@ -16,13 +16,15 @@ class CategoryResource extends JsonResource
     {
         return [
             'id'                => $this->id,
-            'category_id'       => new CategoryResource($this->whenLoaded('category')),
             'image'             => $this->image,
             'code'              => $this->code,
             'details'           => $this->details,
             'stock'             => $this->stock,
             'purchase_price'    => $this->purchase_price,
             'selling_price'     => $this->selling_price,
+            'category'          => new CategoryResource($this->whenLoaded('category')),
+            'created_at'        => $this->created_at,
+            'updated_at'        => $this->updated_at,
         ];
     }
 }

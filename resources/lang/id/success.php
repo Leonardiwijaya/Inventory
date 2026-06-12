@@ -23,4 +23,8 @@ return [
     'store_supplier_success' => 'Berhasil menyimpan pemasok',
     'update_supplier_success' => 'Berhasil memperbarui pemasok',
     'destroy_supplier_success' => 'Berhasil menghapus pemasok',
+
+    'store_transaction_success' => 'Berhasil menyimpan transaksi',
+    'update_transaction_success' => 'Berhasil memperbarui transaksi',
+    'destroy_transaction_success' => 'Berhasil menghapus transaksi',
 ];
