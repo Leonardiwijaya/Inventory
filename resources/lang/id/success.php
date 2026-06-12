@@ -15,4 +15,12 @@ return [
     'store_product_success' => 'Berhasil menyimpan produk',
     'update_product_success' => 'Berhasil memperbarui produk',
     'destroy_product_success' => 'Berhasil menghapus produk',
+
+    'store_customer_success' => 'Berhasil menyimpan pelanggan',
+    'update_customer_success' => 'Berhasil memperbarui pelanggan',
+    'destroy_customer_success' => 'Berhasil menghapus pelanggan',
+
+    'store_supplier_success' => 'Berhasil menyimpan pemasok',
+    'update_supplier_success' => 'Berhasil memperbarui pemasok',
+    'destroy_supplier_success' => 'Berhasil menghapus pemasok',
 ];
