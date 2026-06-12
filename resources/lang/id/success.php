@@ -31,4 +31,8 @@ return [
     'store_stock_movement_success' => 'Berhasil menyimpan perpindahan stok',
     'update_stock_movement_success' => 'Berhasil memperbarui perpindahan stok',
     'destroy_stock_movement_success' => 'Berhasil menghapus perpindahan stok',
+
+    'store_purchase_success' => 'Berhasil menyimpan pembelian',
+    'update_purchase_success' => 'Berhasil memperbarui pembelian',
+    'destroy_purchase_success' => 'Berhasil menghapus pembelian',
 ];

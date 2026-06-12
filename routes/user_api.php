@@ -6,6 +6,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\GlobalController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\StockMovementController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\TransactionController;
@@ -29,6 +30,7 @@ Route::middleware('auth:user_api')->group(function () {
     Route::apiResource('categories', CategoryController::class);
     Route::apiResource('customers', CustomerController::class);
     Route::apiResource('products', ProductController::class);
+    Route::apiResource('purchases', PurchaseController::class);
     Route::apiResource('stock-movements', StockMovementController::class);
     Route::apiResource('suppliers', SupplierController::class);
     Route::apiResource('transactions', TransactionController::class);
