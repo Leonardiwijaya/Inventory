@@ -13,6 +13,7 @@ use Knuckles\Scribe\Attributes\BodyParam;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\UrlParam;
+use Throwable;
 
 #[Group('Product')]
 class ProductController extends Controller
@@ -55,7 +56,7 @@ class ProductController extends Controller
             $product->saveOrFail();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }
@@ -87,7 +88,7 @@ class ProductController extends Controller
             $product->saveOrFail();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }
@@ -108,7 +109,7 @@ class ProductController extends Controller
             $product->delete();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }

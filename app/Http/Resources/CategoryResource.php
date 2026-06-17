@@ -15,16 +15,12 @@ class CategoryResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'                => $this->id,
-            'image'             => $this->image,
-            'code'              => $this->code,
-            'details'           => $this->details,
-            'stock'             => $this->stock,
-            'purchase_price'    => $this->purchase_price,
-            'selling_price'     => $this->selling_price,
-            'category'          => new CategoryResource($this->whenLoaded('category')),
-            'created_at'        => $this->created_at,
-            'updated_at'        => $this->updated_at,
+            'id'            => $this->id,
+            'name'          => $this->name,
+            'image'         => $this->image,
+            'details'       => $this->details,
+            'created_at'    => $this->created_at,
+            'updated_at'    => $this->updated_at,
         ];
     }
 }

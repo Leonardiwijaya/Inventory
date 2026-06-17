@@ -13,6 +13,7 @@ use Knuckles\Scribe\Attributes\BodyParam;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\UrlParam;
+use Throwable;
 
 
 #[Group('Category')]
@@ -38,7 +39,6 @@ class CategoryController extends Controller
     }
 
     #[Endpoint('Store')]
-    #[UrlParam('category', 'uuid', '', true)]
     #[BodyParam('name', 'string', '', true, example: 'Ban')]
     #[BodyParam('image', 'string', '', false)]
     #[BodyParam('details', 'object[]', '', true)]
@@ -52,7 +52,7 @@ class CategoryController extends Controller
             $category->saveOrFail();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }
@@ -79,7 +79,7 @@ class CategoryController extends Controller
             $category->saveOrFail();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }
@@ -100,7 +100,7 @@ class CategoryController extends Controller
             $category->delete();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }

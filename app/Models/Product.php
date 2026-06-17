@@ -15,6 +15,14 @@ class Product extends BaseUuidModel
       'name', 'category_id', 'image', 'code', 'details', 'stock', 'purchase_price', 'selling_price'
     ];
 
+    protected $casts = [
+        'details' => 'array',
+    ];
+
+    protected $attributes = [
+        'details' => '[]',
+    ];
+
     public function getRules(): array
     {
         return [
