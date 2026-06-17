@@ -13,6 +13,7 @@ use Knuckles\Scribe\Attributes\BodyParam;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\UrlParam;
+use Throwable;
 
 #[Group('Customer')]
 class CustomerController extends Controller
@@ -37,10 +38,9 @@ class CustomerController extends Controller
     }
 
     #[Endpoint('Store')]
-    #[UrlParam('customer', 'uuid', '', true)]
     #[BodyParam('name', 'string', '', true, example: 'Leon')]
-    #[BodyParam('phone', 'string', '', false)]
-    #[BodyParam('address', 'string', '', false)]
+    #[BodyParam('phone', 'string', '', false, example: '082356781234')]
+    #[BodyParam('address', 'string', '', false, example: 'Medan')]
     public function store(Request $request): CustomerResource
     {
         DB::beginTransaction();
@@ -49,7 +49,7 @@ class CustomerController extends Controller
             $customer->saveOrFail();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }
@@ -64,8 +64,8 @@ class CustomerController extends Controller
     #[Endpoint('Update')]
     #[UrlParam('customer', 'uuid', '', true)]
     #[BodyParam('name', 'string', '', true, example: 'Leon')]
-    #[BodyParam('phone', 'string', '', false)]
-    #[BodyParam('address', 'string', '', false)]
+    #[BodyParam('phone', 'string', '', false, example: '082356781234')]
+    #[BodyParam('address', 'string', '', false, example: 'Medan')]
     public function update(Customer $customer, Request $request): CustomerResource
     {
         DB::beginTransaction();
@@ -74,7 +74,7 @@ class CustomerController extends Controller
             $customer->saveOrFail();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }
@@ -95,7 +95,7 @@ class CustomerController extends Controller
             $customer->delete();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }
