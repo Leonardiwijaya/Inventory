@@ -16,8 +16,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('health', [GLobalController::class, 'health']);
 
 //AuthController
-Route::post('auth/login', [AuthController::class, 'login']);
-Route::post('auth/register', [AuthController::class, 'register']);
+Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:login');
+Route::post('auth/register', [AuthController::class, 'register'])->middleware('throttle:register');
 Route::post('auth/refresh', [AuthController::class, 'refresh']);
 
 Route::middleware('auth:user_api')->group(function () {
@@ -34,6 +34,16 @@ Route::middleware('auth:user_api')->group(function () {
     Route::apiResource('stock-movements', StockMovementController::class);
     Route::apiResource('suppliers', SupplierController::class);
     Route::apiResource('transactions', TransactionController::class);
+});
+
+Route::middleware('client.app')->group(function () {
+
+    Route::get('/test-middleware', function () {
+        return response()->json([
+            'message' => 'Middleware passed'
+        ]);
+    });
+
 });
 
 
