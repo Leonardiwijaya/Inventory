@@ -14,6 +14,7 @@ use Knuckles\Scribe\Attributes\BodyParam;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\UrlParam;
+use Throwable;
 
 #[Group('Stock Movement')]
 class StockMovementController extends Controller
@@ -43,22 +44,23 @@ class StockMovementController extends Controller
     #[BodyParam('quantity', 'string', '', true, example: 7)]
     public function store(Request $request): StockMovementResource
     {
-        DB::beginStockMovement();
+        DB::beginTransaction();
         try {
             $stock_movement = new StockMovement($request->all());
+            $stock_movement->user_id = auth()->user()->id;
             $stock_movement->saveOrFail();
 
-            $product = $stock_movement->product();
+            $product = $stock_movement->product;
             if ($stock_movement->type === StockMovementType::in) {
-                $product += $stock_movement->quantity;
+                $product->stock += $stock_movement->quantity;
             }  else {
-                $product -= $stock_movement->quantity;
+                $product->stock -= $stock_movement->quantity;
             }
 
             $product->saveOrFail();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }
@@ -77,20 +79,20 @@ class StockMovementController extends Controller
     #[BodyParam('quantity', 'string', '', true, example: 7)]
     public function update(StockMovement $stock_movement, Request $request): StockMovementResource
     {
-        DB::beginStockMovement();
+        DB::beginTransaction();
         try {
-            $product = $stock_movement->product();
+            $product = $stock_movement->product;
 
             if ($stock_movement->type === StockMovementType::in) {
-                $product -= $stock_movement->quantity;
+                $product->stock -= $stock_movement->quantity;
             }  else {
-                $product += $stock_movement->quantity;
+                $product->stock += $stock_movement->quantity;
             }
 
             if ($request->get('type') === StockMovementType::in) {
-                $product += $request->get('quantity');
+                $product->stock += $request->get('quantity');
             }  else {
-                $product -= $request->get('quantity');
+                $product->stock -= $request->get('quantity');
             }
 
             $product->saveOrFail();
@@ -99,7 +101,7 @@ class StockMovementController extends Controller
             $stock_movement->saveOrFail();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }
@@ -115,12 +117,12 @@ class StockMovementController extends Controller
     #[UrlParam('stock_movement', 'uuid', '', true)]
     public function destroy(StockMovement $stock_movement): JsonResponse
     {
-        DB::beginStockMovement();
+        DB::beginTransaction();
         try {
             $stock_movement->delete();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }

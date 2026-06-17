@@ -28,6 +28,12 @@ class TransactionDetail extends BaseUuidModel
 
     public function transaction(): BelongsTo
     {
-        return $this->hasMany(Transaction::class);
+        return $this->belongsTo(Transaction::class);
+    }
+
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class);
     }
 }

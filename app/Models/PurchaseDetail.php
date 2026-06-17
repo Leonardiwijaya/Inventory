@@ -28,6 +28,11 @@ class PurchaseDetail extends BaseUuidModel
 
     public function purchase(): BelongsTo
     {
-        return $this->hasMany(Purchase::class);
+        return $this->belongsTo(Purchase::class);
+    }
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class);
     }
 }

@@ -14,6 +14,7 @@ use Knuckles\Scribe\Attributes\BodyParam;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\UrlParam;
+use Throwable;
 
 #[Group('Transaction')]
 class TransactionController extends Controller
@@ -34,7 +35,7 @@ class TransactionController extends Controller
     #[UrlParam('transaction', 'uuid', '', true)]
     public function show(Transaction $transaction)
     {
-        return new TransactionResource($transaction);
+        return new TransactionResource($transaction->load('customer', 'transactionDetails.product', 'user'));
     }
 
     #[Endpoint('Store')]
@@ -48,10 +49,12 @@ class TransactionController extends Controller
         DB::beginTransaction();
         try {
             $transaction = new Transaction($request->all());
+            $transaction->user_id = auth()->user()->id;
+            $transaction->invoice_number = fake()->unique()->numerify('INV-#####');
             $transaction->total_price = 0;
             $transaction->saveOrFail();
 
-            foreach ($request->get('transaction_details') as $detail) {
+            foreach ($request->get('transaction_details', []) as $detail) {
                 $transaction_detail = new TransactionDetail($detail);
                 $transaction_detail->transaction_id = $transaction->id;
                 $transaction->total_price += $transaction_detail->quantity * $transaction_detail->price;
@@ -61,12 +64,12 @@ class TransactionController extends Controller
             $transaction->saveOrFail();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }
 
-        $resource = new TransactionResource($transaction);
+        $resource = new TransactionResource($transaction->load('customer', 'transactionDetails.product', 'user'));
 
         return $resource->additional([
             'message' => __('success.store_transaction_success'),
@@ -90,9 +93,10 @@ class TransactionController extends Controller
             $transaction->total_price = 0;
             $transaction->saveOrFail();
 
-            foreach ($request->get('transaction_details') as $detail) {
+            foreach ($request->get('transaction_details', []) as $detail) {
                 $transaction_detail = TransactionDetail::query()->where('id', $detail['id'] ?? null)->firstOrNew();
                 $transaction_detail->fill($detail);
+                $transaction_detail->transaction_id = $transaction->id;
                 $transaction->total_price += $transaction_detail->quantity * $transaction_detail->price;
                 $transaction_detail->saveOrFail();
                 $transaction_detail_ids[] = $transaction_detail->id;
@@ -105,12 +109,12 @@ class TransactionController extends Controller
                 ->delete();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }
 
-        $resource = new TransactionResource($transaction);
+        $resource = new TransactionResource($transaction->load('customer', 'transactionDetails.product', 'user'));
 
         return $resource->additional([
             'message' => __('success.update_transaction_success'),
@@ -126,7 +130,7 @@ class TransactionController extends Controller
             $transaction->delete();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }

@@ -14,6 +14,7 @@ use Knuckles\Scribe\Attributes\BodyParam;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\UrlParam;
+use Throwable;
 
 #[Group('Purchase')]
 class PurchaseController extends Controller
@@ -34,7 +35,7 @@ class PurchaseController extends Controller
     #[UrlParam('purchase', 'uuid', '', true)]
     public function show(Purchase $purchase)
     {
-        return new PurchaseResource($purchase);
+        return new PurchaseResource($purchase->load('purchaseDetails.product', 'supplier', 'user'));
     }
 
     #[Endpoint('Store')]
@@ -45,9 +46,11 @@ class PurchaseController extends Controller
     #[BodyParam('purchase_details[].price', 'integer', '', true, example: 5000)]
     public function store(Request $request): PurchaseResource
     {
-        DB::beginPurchase();
+        DB::beginTransaction();
         try {
             $purchase = new Purchase($request->all());
+            $purchase->user_id = auth()->user()->id;
+            $purchase->invoice_number = fake()->unique()->numerify('INV-#####');
             $purchase->total_price = 0;
             $purchase->saveOrFail();
 
@@ -61,12 +64,12 @@ class PurchaseController extends Controller
             $purchase->saveOrFail();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }
 
-        $resource = new PurchaseResource($purchase);
+        $resource = new PurchaseResource($purchase->load('purchaseDetails.product', 'supplier', 'user'));
 
         return $resource->additional([
             'message' => __('success.store_purchase_success'),
@@ -83,7 +86,7 @@ class PurchaseController extends Controller
     #[BodyParam('purchase_details[].price', 'integer', '', true, example: 5000)]
     public function update(Purchase $purchase, Request $request): PurchaseResource
     {
-        DB::beginPurchase();
+        DB::beginTransaction();
         try {
             $purchase_detail_ids = [];
             $purchase->fill($request->all());
@@ -93,6 +96,7 @@ class PurchaseController extends Controller
             foreach ($request->get('purchase_details') as $detail) {
                 $purchase_detail = PurchaseDetail::query()->where('id', $detail['id'] ?? null)->firstOrNew();
                 $purchase_detail->fill($detail);
+                $purchase_detail->purchase_id = $purchase->id;
                 $purchase->total_price += $purchase_detail->quantity * $purchase_detail->price;
                 $purchase_detail->saveOrFail();
                 $purchase_detail_ids[] = $purchase_detail->id;
@@ -105,12 +109,12 @@ class PurchaseController extends Controller
                 ->delete();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }
 
-        $resource = new PurchaseResource($purchase);
+        $resource = new PurchaseResource($purchase->load('purchaseDetails.product', 'supplier', 'user'));
 
         return $resource->additional([
             'message' => __('success.update_purchase_success'),
@@ -121,12 +125,12 @@ class PurchaseController extends Controller
     #[UrlParam('purchase', 'uuid', '', true)]
     public function destroy(Purchase $purchase): JsonResponse
     {
-        DB::beginPurchase();
+        DB::beginTransaction();
         try {
             $purchase->delete();
 
             DB::commit();
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
             throw $throwable;
         }
