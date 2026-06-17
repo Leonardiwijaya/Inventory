@@ -230,7 +230,7 @@ POSTMAN_EVENT
     // Customize the "Last updated" value displayed in the docs by specifying tokens and formats.
     // Examples:
     // - {date:F j Y} => March 28, 2022
-    // - {git:short} => Short hash of the last Git commit
+    // - {git:short} => Short hash of the last Git commiterror
     // Available tokens are `{date:<format>}` and `{git:<format>}`.
     // The format you pass to `date` will be passed to PHP's `date()` function.
     // The format you pass to `git` can be either "short" or "long".
@@ -259,6 +259,7 @@ POSTMAN_EVENT
             Strategies\StaticData::withSettings(data: [
                 'Content-Type' => 'application/json',
                 'Accept' => 'application/json',
+                'Authorization' => 'Bearer {{user_token}}'
             ]),
         ],
         'urlParameters' => [

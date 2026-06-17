@@ -19,6 +19,7 @@ endpoints:
     headers:
       Content-Type: application/json
       Accept: application/json
+      Authorization: 'Bearer {{user_token}}'
     urlParameters: []
     cleanUrlParameters: []
     queryParameters: []
@@ -74,6 +75,7 @@ endpoints:
     headers:
       Content-Type: application/json
       Accept: application/json
+      Authorization: 'Bearer {{user_token}}'
     urlParameters: []
     cleanUrlParameters: []
     queryParameters: []
@@ -141,6 +143,7 @@ endpoints:
     headers:
       Content-Type: application/json
       Accept: application/json
+      Authorization: 'Bearer {{user_token}}'
     urlParameters: []
     cleanUrlParameters: []
     queryParameters: []
@@ -184,6 +187,7 @@ endpoints:
     headers:
       Content-Type: application/json
       Accept: application/json
+      Authorization: 'Bearer {{user_token}}'
     urlParameters: []
     cleanUrlParameters: []
     queryParameters: []
@@ -215,6 +219,7 @@ endpoints:
     headers:
       Content-Type: application/json
       Accept: application/json
+      Authorization: 'Bearer {{user_token}}'
     urlParameters: []
     cleanUrlParameters: []
     queryParameters: []
