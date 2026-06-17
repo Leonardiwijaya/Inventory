@@ -28,13 +28,11 @@ class AuthController extends Controller
             $user = User::query()->where('email', $request['email'])
                 ->first();
 
-            if (!Hash::check($request['password'], $user->password)) {
+            if (!Hash::check($request->get('password'), $user?->password)) {
                 return response()->json([
                     'message' => __('error.wrong_email_or_password'),
                 ], 401);
             }
-
-            // $token = $user->createToken('token-name')->accessToken;
 
             $response = Http::asForm()->post(config('app.url') . '/oauth/token', [
                 'grant_type' => 'password',
@@ -61,13 +59,16 @@ class AuthController extends Controller
     #[BodyParam('password', 'string', '', true, example: '123456')]
     public function register(Request $request): JsonResponse
     {
+        DB::beginTransaction();
         try {
             $user = new User();
             $user->fill($request->all());
-            $user->password = Hash::make($request['password']);
-            $user->save();
+            $user->password = Hash::make($request->get('password'));
+            $user->saveOrFail();
 
+            DB::commit();
         } catch (Exception $exception) {
+            DB::rollBack();
             throw $exception;
         }
 
